@@ -1,0 +1,15 @@
+{
+ "congruent": {
+  "checked": 183,
+  "root_number_mismatches": [],
+  "tunnell_mismatches": []
+ },
+ "sylvester": {
+  "checked": 198,
+  "mismatches": []
+ },
+ "twist_root_number": {
+  "checked": 473,
+  "mismatches": []
+ }
+}

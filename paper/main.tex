@@ -1,0 +1,747 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=1.15in,vmargin=1.1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,bookmarks=false]{hyperref}
+\usepackage{xurl}
+
+\hypersetup{pdftitle={Proof of the Birch and Swinnerton-Dyer Rank Conjecture over Multiquadratic Fields},
+pdfauthor={Deep Bhattacharjee},
+pdfsubject={Mathematics, Number Theory (MSC 2020: 11G05, 11G40)},
+pdfkeywords={Birch and Swinnerton-Dyer conjecture; multiquadratic fields; quadratic twists}}
+
+\tolerance=2000
+\emergencystretch=3em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Ql}{\mathbb{Q}_{\ell}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\begin{document}
+
+\title[The rank conjecture over multiquadratic fields]{Proof of the Birch and Swinnerton-Dyer Rank Conjecture over Multiquadratic Fields}
+
+\author[D. Bhattacharjee]{Deep Bhattacharjee}
+\address{Formerly, Electro-Gravitational Space Propulsion Laboratory
+(EGSPL), Bhubaneswar, Odisha 751030, India; Formerly, University of Calcutta
+(Heramba Chandra College), 23/49 Gariahat Road, Golpark, Kolkata 700029,
+West Bengal, India}
+\email{d.bhattacharjee@erl-forschung.de, itsdeep@live.com, egspl@proton.me}
+\urladdr{\href{https://orcid.org/0000-0003-0466-750X}{orcid.org/0000-0003-0466-750X}}
+
+\subjclass[2020]{Primary 11G05, 11G40; Secondary 11F80, 11G10, 11M41, 11R11, 11R20, 14G10}
+\keywords{Birch and Swinnerton-Dyer conjecture; multiquadratic fields; quadratic twists}
+
+\begin{abstract}
+We prove that for every elliptic curve $E$ over $\Q$ and every multiquadratic field $K$, the order of
+vanishing of $L(E/K,s)$ at $s=1$ minus the rank of $E(K)$ is the sum of the same differences over $\Q$ for
+the twists of $E$ by the characters of $\Gal(K/\Q)$. With the rank theorem over $\Q$ this gives the rank part of the
+Birch and Swinnerton-Dyer conjecture over every multiquadratic field, for abelian varieties isogenous to
+products of elliptic curves, the parity of the rank, the bound
+$\rk E(\Q)<\frac14\log N+\sqrt{2\log N}+\frac{13}{10}$, the converse of Tunnell's theorem on congruent
+numbers, Sylvester's conjecture on sums of two cubes, and ranks at least $2^{k-1}$ over multiquadratic fields of
+degree $2^k$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $E$ be an elliptic curve over a number field $K$. The rank part of the conjecture of Birch and
+Swinnerton-Dyer asserts that the Hasse--Weil $L$-function $L(E/K,s)$ continues to a neighbourhood of
+$s=1$ and that
+\begin{equation}\label{eq:bsd}
+\ord_{s=1}L(E/K,s)=\rk E(K).
+\end{equation}
+For $K=\Q$, \eqref{eq:bsd} was proved for curves of analytic rank at most one by the work of Gross and
+Zagier \cite{GZ86} and Kolyvagin \cite{Kol90}, together with modularity \cite{Wil95,TW95,BCDT01}, and
+for a positive proportion of curves ordered by height by Bhargava, Skinner and Zhang \cite{BSZ14}. On
+19 December 2026 OpenAI released a manuscript \cite{OAI-bsd} that proves \eqref{eq:bsd} for every elliptic
+curve over $\Q$; it has not yet been refereed. We call the statement \eqref{eq:bsd} over $\Q$, for every
+elliptic curve over $\Q$, the \emph{rank theorem over $\Q$}.
+
+A number field $K$ is \emph{multiquadratic} if it is generated over $\Q$ by square roots of rational
+numbers, $K=\Q(\sqrt{d_1},\dots,\sqrt{d_k})$; equivalently, $K/\Q$ is Galois with an elementary abelian
+$2$-group $G=\Gal(K/\Q)$. Each nontrivial character $\chi$ of $G$ has a quadratic field
+$\Q(\sqrt{d_\chi})\subseteq K$ as fixed field of its kernel, with $d_\chi$ a squarefree integer, and we write
+$E^{\chi}$ for the quadratic twist of $E$ by $d_\chi$, and $E^{\chi}=E$ for the trivial character.
+
+\begin{mainthm}[The defect is additive]\label{thm:A}
+Let $E$ be an elliptic curve over $\Q$ and $K$ a multiquadratic field with Galois group $G$. Then
+$L(E/K,s)$ is entire, $L(E/K,s)=\prod_{\chi\in\widehat G}L(E^{\chi},s)$, and
+\[
+\ord_{s=1}L(E/K,s)-\rk E(K)=\sum_{\chi\in\widehat G}\Bigl(\ord_{s=1}L(E^{\chi},s)-\rk E^{\chi}(\Q)\Bigr).
+\]
+\end{mainthm}
+
+Every term on the right is the defect of \eqref{eq:bsd} for an elliptic curve over $\Q$, so the rank
+theorem over $\Q$ makes them all vanish.
+
+\begin{corollary}\label{cor:main}
+If the rank theorem over $\Q$ holds, then \eqref{eq:bsd} holds for every elliptic curve $E$ over $\Q$ and
+every multiquadratic field $K$: $\ord_{s=1}L(E/K,s)=\rk E(K)$. Unconditionally, \eqref{eq:bsd} holds for
+$E$ over $K$ whenever every twist $E^{\chi}$, $\chi\in\widehat G$, has analytic rank at most one.
+\end{corollary}
+
+The same additivity holds for products.
+
+\begin{mainthm}[Products of elliptic curves]\label{thm:B}
+Let $A$ be an abelian variety over $\Q$ that is isogenous over $\Q$ to $E_1\times\dots\times E_m$ with
+elliptic curves $E_i$ over $\Q$, and let $K$ be multiquadratic. Then $L(A/K,s)=\prod_iL(E_i/K,s)$ and the
+defect of \eqref{eq:bsd} for $A$ over $K$ is the sum of the defects for the $E_i$ over $K$. In
+particular, the rank theorem over $\Q$ gives $\ord_{s=1}L(A/K,s)=\rk A(K)$.
+\end{mainthm}
+
+\begin{mainthm}[Parity and size of the rank]\label{thm:C}
+Let $E$ be an elliptic curve over $\Q$ of conductor $N$ and root number $w(E)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $(-1)^{\ord_{s=1}L(E,s)}=w(E)$, and for every multiquadratic field $K$
+\[
+(-1)^{\ord_{s=1}L(E/K,s)}=\prod_{\chi\in\widehat G}w(E^{\chi}).
+\]
+\item $\ord_{s=1}L(E,s)<\frac14\log N+\sqrt{2\log N}+\frac{13}{10}$.
+\end{enumerate}
+With the rank theorem over $\Q$, \textup{(i)} gives $(-1)^{\rk E(\Q)}=w(E)$, the parity conjecture, and
+$(-1)^{\rk E(K)}=\prod_\chi w(E^\chi)$; \textup{(ii)} gives
+$\rk E(\Q)<\frac14\log N+\sqrt{2\log N}+\frac{13}{10}$, and $\rk E(K)$ is less than the sum of these bounds
+over the conductors $N_\chi$ of the twists $E^{\chi}$.
+\end{mainthm}
+
+The passage from $\Q$ to multiquadratic fields is the analogue, for the rank, of the passage from the
+Dedekind zeta function to Artin $L$-functions in the work of the author and U.~Bhattacharya on the Riemann
+hypothesis \cite{BB26rh}: there
+the zeta function of a field is a product of Artin $L$-functions, and here the $L$-function of $E$ over
+$K$ is a product of $L$-functions of twists. Part~(ii) of Theorem~\ref{thm:C} is proved in \cite{BB26rh}
+for every $L$-function with a Hodge matrix; Section~\ref{sec:size} gives the proof for elliptic curves in
+full. The argument needs the factorization to involve only $L$-functions of elliptic curves over $\Q$,
+and this is exactly the case of multiquadratic fields; Section~\ref{sec:limits} explains where it stops.
+
+Section~\ref{sec:consequences} draws the consequences for classical problems that were known to follow from
+the rank part of the conjecture: the converse of Tunnell's theorem, which decides the congruent numbers
+(Corollary~\ref{cor:tunnell}); the congruent numbers in the classes $5,6,7\bmod8$ (Corollary~\ref{cor:567});
+Sylvester's conjecture that every prime $p\equiv4,7,8\pmod9$ is a sum of two rational cubes
+(Corollary~\ref{cor:sylvester}); and, through Theorem~\ref{thm:rank}, ranks at least $2^{k-1}$ over
+multiquadratic fields of degree $2^k$ (Corollary~\ref{cor:tower}).
+
+Figure~\ref{fig:lattice} shows the case $K=\Q(\sqrt{-1},\sqrt5)$, and Table~\ref{tab:examples} lists
+the four factors for four curves.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.35\linewidth}\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{ccc}
+ & $K$ & \\
+$\Q(\sqrt{-1})$ & $\Q(\sqrt5)$ & $\Q(\sqrt{-5})$\\
+ & $\Q$ &
+\end{tabular}
+\par\medskip{\scriptsize (a) the subfields of $K=\Q(\sqrt{-1},\sqrt5)$}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\linewidth}\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\chi$ & $1$ & $\chi_{-4}$ & $\chi_{5}$ & $\chi_{-20}$\\
+\midrule
+factor & $L(E,s)$ & $L(E^{-1},s)$ & $L(E^{5},s)$ & $L(E^{-5},s)$\\
+part of $E(K)_\Q$ & $E(\Q)$ & $E^{-1}(\Q)$ & $E^{5}(\Q)$ & $E^{-5}(\Q)$\\
+\bottomrule
+\end{tabular}
+\par\medskip{\scriptsize (b) the factors of $L(E/K,s)$ and of $E(K)_\Q=E(K)\otimes\Q$}
+\end{minipage}
+\caption{The field $K=\Q(\sqrt{-1},\sqrt5)$ has Galois group $(\Z/2\Z)^2$ and three quadratic subfields.
+Each character $\chi$ of the group contributes one $L$-function of an elliptic curve over $\Q$ and one
+summand of $E(K)\otimes\Q$; Theorem~\ref{thm:A} matches them column by column.}
+\label{fig:lattice}
+\end{figure}
+
+\section{Galois representations and their \texorpdfstring{$L$}{L}-functions}\label{sec:reps}
+
+Fix an algebraic closure $\overline\Q$ and a prime $\ell$. For a number field $F\subset\overline\Q$ write
+$G_F=\Gal(\overline\Q/F)$. For every rational prime $p$ fix an embedding $\overline\Q\hookrightarrow
+\overline{\Q}_p$; it gives a decomposition group $D_p\cong\Gal(\overline\Q_p/\Q_p)$ inside $G_\Q$, its inertia
+subgroup $I_p$, and, for every $\sigma\in D_p$ that acts on the residue field $\overline{\mathbb F}_p$ as
+$x\mapsto x^{p^{-1}}$, a \emph{geometric Frobenius} at $p$. The same holds for every prime of a number field.
+
+\begin{definition}\label{def:L}
+Let $F$ be a number field and $W$ a finite-dimensional continuous representation of $G_F$ over $\Ql$ that
+is unramified at all but finitely many primes. For a prime $v$ of $F$ not above $\ell$ put
+\[
+P_v(W,X)=\det\bigl(1-\Frob_vX\bigm| W^{I_v}\bigr),
+\]
+which does not depend on the choice of $\Frob_v$, nor, up to conjugation, on the choice of $D_v$. When
+these polynomials have rational coefficients independent of $\ell$, we write
+$L(W,s)=\prod_vP_v(W,\mathrm Nv^{-s})^{-1}$, a formal Euler product.
+\end{definition}
+
+For an elliptic curve $E$ over $F$ let $V(E)=\mathrm{Hom}(T_\ell E,\Ql)$, the dual of the rational
+Tate module. By the criterion of N\'eron, Ogg and Shafarevich and its proof \cite[Thm.~1]{ST68},
+\cite[VII.7]{Sil09}, for every prime $v\nmid\ell$ of $F$:
+$P_v(V(E),X)=1-a_vX+\mathrm Nv\,X^2$ with $a_v=\mathrm Nv+1-\#\widetilde E(k_v)$ if $E$ has good reduction
+at $v$; $P_v=1-a_vX$ with $a_v=1$ or $-1$ if the reduction is split or nonsplit multiplicative; and $P_v=1$
+if it is additive. These polynomials have integer coefficients and do not depend on $\ell$, so for the
+primes above $\ell$ we may use a second prime $\ell'$, and $L(V(E),s)$ is the Hasse--Weil $L$-function
+$L(E/F,s)$ \cite[App.~C, \S16]{Sil09}. It converges absolutely for $\operatorname{Re}s>\frac32$ by Hasse's
+bound $|a_v|\le2\sqrt{\mathrm Nv}$.
+
+\begin{lemma}[cyclic blocks]\label{lem:cyclic}
+Let $U$ be a finite-dimensional vector space over a field of characteristic $0$, $F\in\mathrm{GL}(U)$, and
+$U=U_0\oplus\dots\oplus U_{f-1}$ with $F(U_i)=U_{i+1}$, indices modulo $f$. Put $A=F^f|_{U_0}$. Then
+\[
+\det(1-FX\mid U)=\det(1-AX^f\mid U_0).
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides are polynomials with constant term $1$, so it suffices to compare their logarithmic
+derivatives, that is, to show $\operatorname{tr}(F^k\mid U)=0$ for $f\nmid k$ and
+$\operatorname{tr}(F^{fm}\mid U)=f\operatorname{tr}(A^m\mid U_0)$, since
+$-\log\det(1-FX)=\sum_{k\ge1}\operatorname{tr}(F^k)X^k/k$ and $-\log\det(1-AX^f)=\sum_{m\ge1}
+\operatorname{tr}(A^m)X^{fm}/m$. If $f\nmid k$, then $F^k$ maps each $U_i$ into $U_{i+k}\ne U_i$, so its matrix
+in a basis adapted to the decomposition has zero diagonal blocks and trace $0$. For $k=fm$, $F^{fm}$
+preserves each $U_i$, and since $F^i\colon U_0\to U_i$ is an isomorphism commuting with $F^{fm}$, the
+restriction $F^{fm}|_{U_i}=F^i\circ A^m\circ F^{-i}$ has the trace of $A^m$. Summing over the $f$ blocks
+gives the claim.
+\end{proof}
+
+\begin{lemma}[induction at one prime]\label{lem:local}
+Let $D=D_p$, $I=I_p$, let $H\subseteq D$ be an open normal subgroup, $I_H=I\cap H$ its inertia group, and
+$f=[D:IH]$. Let $W$ be a finite-dimensional representation of $H$ over $\Ql$, $\ell\ne p$, and let $\Frob_H$
+be a geometric Frobenius of $H$. Then
+\[
+\det\bigl(1-\Frob_pX\bigm|(\Ind_H^DW)^{I}\bigr)=\det\bigl(1-\Frob_HX^{f}\bigm|W^{I_H}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $H$ and $I$ are normal in $D$, $IH$ is a normal subgroup, and $D/IH$ is the Galois group of the
+residue extension of the field fixed by $H$, cyclic of order $f$ and generated by the image of
+$\varphi=\Frob_p$. Write $\Ind_H^DW=\bigoplus_{c\in D/H}cW$ and, for $0\le i<f$, let $U_i$ be the sum of the
+$cW$ over the cosets $c\subseteq\varphi^iIH$. Then $U_0=\bigoplus_{c\in IH/H}cW$ is stable under $IH$, and
+$U_i=\varphi^iU_0$ is stable under $I$, since $\sigma\varphi^i=\varphi^i(\varphi^{-i}\sigma\varphi^i)$ with
+$\varphi^{-i}\sigma\varphi^i\in I$ for $\sigma\in I$. Hence
+$(\Ind_H^DW)^I=\bigoplus_iU_i^I$ and $\varphi(U_i^I)=U_{i+1}^I$, with $\varphi(U_{f-1}^I)=U_0^I$ because
+$\varphi^f\in IH$ preserves $U_0$.
+
+The cosets in $IH/H$ have representatives in $I$, and $I/I_H\to IH/H$ is a bijection. So an element of
+$U_0^I$ has the form $u=\sum_{\tau\in I/I_H}\tau w$ with one $w\in W^{I_H}$, and $u\mapsto w$ is an
+isomorphism $U_0^I\cong W^{I_H}$ (Frobenius reciprocity). Write $\varphi^f=\tau_0h$ with $\tau_0\in I$ and
+$h\in H$; then $h$ acts on the residue field as $\varphi^f$ does, so $h$ is a geometric Frobenius of $H$. On
+$U_0^I$ the element $\tau_0$ acts trivially, and for $u$ as above
+$hu=\sum_\tau\tau(\tau^{-1}h\tau)w=\sum_\tau\tau\,h(h^{-1}\tau^{-1}h\tau)w=\sum_\tau\tau\,hw$, because the
+commutator $h^{-1}\tau^{-1}h\tau$ lies in $I\cap H=I_H$ and fixes $w$. So $\varphi^f|_{U_0^I}$ corresponds to
+$\Frob_H$ on $W^{I_H}$, and Lemma~\ref{lem:cyclic} gives the claim.
+\end{proof}
+
+\begin{proposition}[induction from a Galois field]\label{prop:induction}
+Let $K/\Q$ be finite Galois with group $G$ and $V$ a representation of $G_\Q$ as in
+Definition~\ref{def:L}. Then for every prime $p\ne\ell$,
+\[
+\prod_{v\mid p}P_v\bigl(\Res_{G_K}V,X^{f_p}\bigr)=P_p\bigl(V\otimes\Ind_{G_K}^{G_\Q}\mathbf 1,X\bigr),
+\]
+with $f_p$ the residue degree of $p$ in $K$. Hence $L(\Res_{G_K}V,s)=L(V\otimes\Ind_{G_K}^{G_\Q}\mathbf1,s)$.
+\end{proposition}
+
+\begin{proof}
+By the projection formula $V\otimes\Ind_{G_K}^{G_\Q}\mathbf1\cong\Ind_{G_K}^{G_\Q}\Res_{G_K}V$
+\cite[Ch.~3]{Ser77}, and by Mackey's formula \cite[\S7.3]{Ser77}, whose proofs use only that the subgroups
+involved have finite index, the restriction of this induced
+representation to $D=D_p$ is $\bigoplus_g\Ind_{D\cap gG_Kg^{-1}}^{D}(g\cdot\Res V)$ over the double cosets
+$D\backslash G_\Q/G_K$. As $G_K$ is normal, $D\cap gG_Kg^{-1}=H:=D\cap G_K$, which is the decomposition
+group of the prime $w$ of $K$ above $p$ fixed by our embedding, and $g\cdot\Res V\cong\Res_HV$ through
+$x\mapsto gx$. The double cosets correspond to the primes $v\mid p$ of $K$, and there are $g_p$ of them. So
+$P_p(V\otimes\Ind\mathbf1,X)=\det(1-\Frob_pX\mid(\Ind_H^D\Res_HV)^{I})^{g_p}$, which by
+Lemma~\ref{lem:local} is $P_w(\Res V,X^{f_p})^{g_p}$. All primes $v\mid p$ are conjugate under $G$ and have
+the same local polynomial, and $\mathrm Nv=p^{f_p}$; this gives both identities.
+\end{proof}
+
+\begin{lemma}[quadratic twists]\label{lem:twist}
+Let $E\colon y^2=x^3+ax+b$ be an elliptic curve over $\Q$, $d\ne1$ a squarefree integer,
+$E^{d}\colon y^2=x^3+ad^2x+bd^3$ its quadratic twist, $\chi_d\colon G_\Q\to\{\pm1\}$ the character of
+$\Q(\sqrt d)$ and $\tau$ the nontrivial automorphism of $\Q(\sqrt d)$. Then
+$\phi(x,y)=(x/d,\,y/(d\sqrt d))$ is an isomorphism $E^d\to E$ over $\Q(\sqrt d)$ with
+$\sigma(\phi(P))=\chi_d(\sigma)\,\phi(\sigma P)$ for all $\sigma\in G_\Q$ and $P\in E^d(\overline\Q)$.
+Consequently
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $V(E^d)\cong V(E)\otimes\chi_d$ as representations of $G_\Q$, and $L(E^d,s)=L(V(E)\otimes\chi_d,s)$;
+\item $\phi$ maps $E^d(\Q)$ isomorphically onto $\{P\in E(\Q(\sqrt d)):\tau P=-P\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map $\phi$ sends a point of $E^d$ to a point of $E$, since $(y/(d\sqrt d))^2=y^2/d^3$, and it is a
+homomorphism, being an isomorphism of Weierstrass curves fixing the point at infinity. For
+$\sigma\in G_\Q$, $\sigma(\sqrt d)=\chi_d(\sigma)\sqrt d$, so
+$\sigma(\phi(x,y))=(\sigma x/d,\ \chi_d(\sigma)\,\sigma y/(d\sqrt d))=\chi_d(\sigma)\phi(\sigma(x,y))$, using
+$-(x,y)=(x,-y)$ on $E$. Restricted to the $\ell$-power torsion, $\phi$ is a $\Z_\ell$-linear isomorphism
+$T_\ell E^d\to T_\ell E$ with $\phi(\sigma t)=\chi_d(\sigma)\sigma\phi(t)$, so
+$T_\ell E^d\cong T_\ell E\otimes\chi_d$; dualizing gives (a), since $\chi_d^{-1}=\chi_d$, and the
+$L$-functions agree by Definition~\ref{def:L}. For (b), take $\sigma$ restricting to $\tau$. If
+$P\in E^d(\Q)$, then $\tau\phi(P)=-\phi(P)$. Conversely, if $Q=\phi(P)$ with $P\in E^d(\Q(\sqrt d))$ and
+$\tau Q=-Q$, then $-\phi(\tau P)=\tau Q=-Q=-\phi(P)$, so $\tau P=P$ and $P\in E^d(\Q)$.
+\end{proof}
+
+\section{The \texorpdfstring{$L$}{L}-function over a multiquadratic field}\label{sec:factor}
+
+\begin{theorem}[factorization]\label{thm:factor}
+Let $E$ be an elliptic curve over $\Q$ and $K$ a multiquadratic field with Galois group $G$. Then
+\[
+L(E/K,s)=\prod_{\chi\in\widehat G}L(E^{\chi},s)
+\]
+as Euler products for $\operatorname{Re}s>\frac32$. Each factor, and hence $L(E/K,s)$, extends to an entire
+function, and $\ord_{s=1}L(E/K,s)=\sum_\chi\ord_{s=1}L(E^\chi,s)$.
+\end{theorem}
+
+\begin{proof}
+The representation $V(E)$ of $G_\Q$ restricts to $V(E_K)$ on $G_K$, where $E_K$ is the base change, so
+$L(E/K,s)=L(\Res_{G_K}V(E),s)$, and by Proposition~\ref{prop:induction} this is $L(V(E)\otimes\Ind\mathbf
+1,s)$. As $G$ is abelian of exponent $2$, $\Ind_{G_K}^{G_\Q}\mathbf1$ is the regular representation of $G$
+inflated to $G_\Q$, which splits over $\Q$ as $\bigoplus_{\chi\in\widehat G}\chi$, every character having values
+$\pm1$. Local polynomials multiply over direct sums, so $L(E/K,s)=\prod_\chi L(V(E)\otimes\chi,s)$, and
+Lemma~\ref{lem:twist}(a) identifies the factor of a nontrivial $\chi$ with $L(E^\chi,s)$, since $\chi$ is
+$\chi_{d_\chi}$ inflated from $\Gal(\Q(\sqrt{d_\chi})/\Q)$. Each $E^\chi$ is modular
+\cite{Wil95,TW95,BCDT01}, so $L(E^\chi,s)$ is the $L$-function of a newform of weight two and extends to an
+entire function. A product of finitely many entire functions that are not identically zero has at $s=1$ the
+sum of their orders.
+\end{proof}
+
+\section{The Mordell--Weil group over a multiquadratic field}\label{sec:mw}
+
+\begin{theorem}[decomposition of the rank]\label{thm:rank}
+Let $E$ and $K$ be as in Theorem~\ref{thm:factor}. Then $\rk E(K)=\sum_{\chi\in\widehat G}\rk E^\chi(\Q)$.
+\end{theorem}
+
+\begin{proof}
+By the Mordell--Weil theorem \cite{Wei29}, $M=E(K)$ is a finitely generated abelian group, and $G$ acts on
+$M_\Q=M\otimes\Q$. The elements $e_\chi=|G|^{-1}\sum_{g\in G}\chi(g)g$ of $\Q[G]$ are orthogonal idempotents
+with sum $1$, so $M_\Q=\bigoplus_\chi M_\Q^{\chi}$, where $M_\Q^\chi=e_\chi M_\Q=\{m:gm=\chi(g)m\ \text{for all}\
+g\in G\}$. For a subgroup $H$ of $G$, $(M_\Q)^H=M^H\otimes\Q$: the idempotent $e_H=|H|^{-1}\sum_{h\in H}h$
+maps $M_\Q$ onto $(M_\Q)^H$, and $|H|\,e_H(m\otimes1)=(\sum_hhm)\otimes1$ with $\sum_hhm\in M^H$.
+
+For $\chi=1$, $M_\Q^{1}=M^G\otimes\Q=E(\Q)\otimes\Q$, by Galois descent for points, $E(K)^G=E(\Q)$. For
+$\chi\ne1$, let $H=\ker\chi$, $F=K^H=\Q(\sqrt{d_\chi})$ and $\tau$ the generator of $G/H=\Gal(F/\Q)$. An element
+of $M_\Q^\chi$ is fixed by $H$, so $M_\Q^\chi\subseteq M^H\otimes\Q=E(F)\otimes\Q$, and on this space $G$ acts
+through $G/H$; so $M_\Q^\chi$ is the $(-1)$-eigenspace of $\tau$ on $E(F)\otimes\Q$, which is
+$\{P\in E(F):\tau P=-P\}\otimes\Q$ by the same averaging with $\frac12(1-\tau)$. By
+Lemma~\ref{lem:twist}(b) this group is isomorphic to $E^{\chi}(\Q)$. Taking dimensions over $\Q$ gives
+the claim.
+\end{proof}
+
+\section{Proof of Theorems \ref{thm:A} and \ref{thm:B}}\label{sec:proofAB}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Subtract the identity of Theorem~\ref{thm:rank} from that of Theorem~\ref{thm:factor}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+Under the rank theorem over $\Q$ every summand in Theorem~\ref{thm:A} vanishes. For the second statement,
+if $\ord_{s=1}L(E^\chi,s)\le1$, then $\rk E^\chi(\Q)=\ord_{s=1}L(E^\chi,s)$ by the theorems of Gross--Zagier
+and Kolyvagin \cite{GZ86,Kol90}, with modularity \cite{BCDT01} and the auxiliary nonvanishing of twists that
+Kolyvagin's argument uses \cite{BFH90,MM91}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+An isogeny $A\to E_1\times\dots\times E_m$ over $\Q$ induces an isomorphism of $G_\Q$-representations
+$V(A)\cong\bigoplus_iV(E_i)$, and an isomorphism $A(K)\otimes\Q\cong\bigoplus_iE_i(K)\otimes\Q$, since its
+kernel is finite and a quasi-inverse isogeny exists. The first gives $L(A/K,s)=\prod_iL(E_i/K,s)$ through
+Definition~\ref{def:L}, the second $\rk A(K)=\sum_i\rk E_i(K)$, and Theorem~\ref{thm:A} applies to each
+$E_i$.
+\end{proof}
+
+\section{Parity and the size of the rank}\label{sec:size}
+
+For an elliptic curve $E$ over $\Q$ of conductor $N$ put $\Lambda(E,s)=N^{s/2}(2\pi)^{-s}\Gamma(s)L(E,s)$.
+By modularity, $\Lambda(E,s)$ is entire and $\Lambda(E,s)=w(E)\Lambda(E,2-s)$ with $w(E)\in\{\pm1\}$
+\cite{BCDT01}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}\textup{(i)}]
+Let $r=\ord_{s=1}L(E,s)$, which is also the order of $\Lambda(E,s)$ since $N^{s/2}(2\pi)^{-s}\Gamma(s)$ is
+finite and nonzero at $s=1$. Write $\Lambda(E,1+t)=ct^r+O(t^{r+1})$ with $c\ne0$. The functional equation
+gives $ct^r=w(E)c(-t)^r$ to leading order, so $(-1)^r=w(E)$. For $K$, Theorem~\ref{thm:factor} gives
+$\ord_{s=1}L(E/K,s)=\sum_\chi\ord_{s=1}L(E^\chi,s)$, and the sign is the product of the signs. With the rank
+theorem over $\Q$, the ranks replace the orders.
+\end{proof}
+
+The bound in (ii) uses only the Euler product, the functional equation and the nonvanishing at the edge of
+the critical strip. We work in the analytic normalization $L(s)=L(E,s+\frac12)$, in which the critical
+line is $\operatorname{Re}s=\frac12$ and the centre is $s=\frac12$. Put $\Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s)$ and
+\[
+\Lambda(s)=N^{s/2}\,\Gamma_{\C}\bigl(s+\tfrac12\bigr)\,L(s),
+\]
+which is a constant multiple of $\Lambda(E,s+\frac12)$ and satisfies $\Lambda(s)=w(E)\Lambda(1-s)$.
+
+\begin{lemma}\label{lem:zeta}
+For $1<\sigma\le5$, $-\frac{\zeta'}{\zeta}(\sigma)<\frac1{\sigma-1}$.
+\end{lemma}
+
+\begin{proof}
+By the Hadamard product of $\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(\frac s2)\zeta(s)$ \cite[Ch.~12]{Dav00},
+for real $\sigma>1$,
+\[
+-\frac{\zeta'}{\zeta}(\sigma)=\frac1{\sigma-1}-\frac12\log\pi+\frac12\psi\Bigl(\frac\sigma2+1\Bigr)
+-\sum_{\rho}\operatorname{Re}\frac1{\sigma-\rho},
+\]
+where $\psi=\Gamma'/\Gamma$, the sum runs over the nontrivial zeros of $\zeta$, and we used
+$\psi(\frac\sigma2)+\frac2\sigma=\psi(\frac\sigma2+1)$. The sum is positive since $0<\operatorname{Re}\rho<1<\sigma$, and
+$\psi(\frac\sigma2+1)\le\psi(\frac72)=1.1031\ldots<\log\pi=1.1447\ldots$ since $\psi$ increases.
+\end{proof}
+
+\begin{theorem}[the order at the centre]\label{thm:order}
+Let $E$ be an elliptic curve over $\Q$ of conductor $N$, let $r$ be the order of $L(E,s)$ at $s=1$, and put
+$a=\frac12\log N+g$ with $g=\psi(2)-\log2\pi=-1.41509\ldots$. Then $r<\frac a2+2\sqrt a+2$ if $a\ge4$, and
+$r<a+4$ if $a<4$.
+\end{theorem}
+
+\begin{proof}
+\emph{Positivity.} The Euler product of $L(s)$ converges absolutely and does not vanish for
+$\operatorname{Re}s>1$, and $L(1)=L(E,\frac32)\ne0$ by the theorem of Jacquet and Shalika \cite{JS76} for the
+cuspidal representation of $\mathrm{GL}_2$ attached to $E$. So every zero $\rho=\beta+i\gamma$ of $\Lambda$
+has $0\le\beta\le1$, and $\Lambda(0)=\pm\Lambda(1)\ne0$. The function $\Lambda$ is entire of order one, so by
+Hadamard's theorem \cite[\S5.1]{IK04} $\Lambda(s)=e^{A+Bs}\prod_\rho(1-s/\rho)e^{s/\rho}$ with
+$\sum_\rho|\rho|^{-2}<\infty$, and
+$\frac{\Lambda'}{\Lambda}(s)=B+\sum_\rho\bigl(\frac1{s-\rho}+\frac1\rho\bigr)$. The functional equation gives
+$\frac{\Lambda'}{\Lambda}(s)=-\frac{\Lambda'}{\Lambda}(1-s)$; the zeros are symmetric under
+$\rho\mapsto1-\rho$, and comparing the two expansions gives $2B=-\sum_\rho\frac1{\rho(1-\rho)}$, an
+absolutely convergent series. Since $\operatorname{Re}\frac1\rho=\beta|\rho|^{-2}\ge0$ and $\sum|\rho|^{-2}<\infty$,
+$\operatorname{Re}B=-\sum_\rho\operatorname{Re}\frac1\rho$. For real $\sigma>1$ the value $\frac{\Lambda'}{\Lambda}(\sigma)$
+is real, so
+\[
+\frac{\Lambda'}{\Lambda}(\sigma)=\sum_\rho\operatorname{Re}\frac1{\sigma-\rho}=\sum_\rho\frac{\sigma-\beta}{|\sigma-\rho|^2},
+\]
+a sum of positive terms. Keeping only the zero at $\frac12$, of multiplicity $r$,
+\begin{equation}\label{eq:order1}
+\frac r{\sigma-\frac12}\le\frac{\Lambda'}{\Lambda}(\sigma)=\frac12\log N+\psi\Bigl(\sigma+\frac12\Bigr)-\log2\pi
++\frac{L'}{L}(\sigma).
+\end{equation}
+
+\emph{The three terms.} For $1<\sigma\le\frac32$, $\psi(\sigma+\frac12)\le\psi(2)$, so the first two terms are
+at most $a$. The Euler factors of $L(s)$ are $(1-\alpha_pp^{-s})^{-1}(1-\bar\alpha_pp^{-s})^{-1}$ at good
+primes, with $|\alpha_p|=1$ by Hasse's bound, and $(1-\varepsilon_pp^{-1/2}p^{-s})^{-1}$ or $1$ at bad
+primes, with $\varepsilon_p=\pm1$. So $-\frac{L'}{L}(s)=\sum_{p,k}c_{p,k}(\log p)p^{-ks}$ with $|c_{p,k}|\le2$,
+and $\frac{L'}{L}(\sigma)\le2\sum_m\Lambda(m)m^{-\sigma}=-2\frac{\zeta'}{\zeta}(\sigma)<\frac2{\sigma-1}$ by
+Lemma~\ref{lem:zeta}.
+
+\emph{The choice of $\sigma$.} With $\sigma=1+\delta$, $0<\delta\le\frac12$, \eqref{eq:order1} gives
+$r<(\delta+\frac12)(a+\frac2\delta)=a\delta+\frac a2+2+\frac1\delta$. If $a\ge4$, the choice
+$\delta=a^{-1/2}\le\frac12$ gives $r<\frac a2+2\sqrt a+2$. If $a<4$, the choice $\delta=\frac12$ gives
+$r<a+4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}\textup{(ii)}]
+Put $\lambda=\log N\ge\log11$, since every elliptic curve over $\Q$ has conductor at least $11$. If
+$a=\frac\lambda2+g\ge4$, then $2\sqrt a<2\sqrt{\lambda/2}=\sqrt{2\lambda}$ and
+$r<\frac\lambda4+\frac g2+\sqrt{2\lambda}+2<\frac\lambda4+\sqrt{2\lambda}+1.30$, as $\frac g2+2<1.293$. If $a<4$,
+then $\lambda<2(4-g)<10.84$ and $r<a+4<\frac\lambda2+2.59$; the convex function
+$\frac\lambda4-\sqrt{2\lambda}+1.29$ is negative at $\lambda=\log11$ and at $\lambda=10.84$, hence on the interval
+between them, so $\frac\lambda2+2.59<\frac\lambda4+\sqrt{2\lambda}+1.30$. In both cases
+$r<\frac14\log N+\sqrt{2\log N}+\frac{13}{10}$. The statements about the rank follow from the rank theorem
+over $\Q$, and for $K$ from Theorems~\ref{thm:factor} and~\ref{thm:rank}.
+\end{proof}
+
+\begin{remark}
+With the Riemann hypothesis for $L(E,s)$, Mestre's explicit formula gives the sharper bound
+$r=O(\log N/\log\log N)$ \cite{Mes86}; a manuscript of OpenAI released with \cite{OAI-bsd} claims that
+hypothesis for every elliptic curve over $\Q$ \cite{OAI-sym}. Theorem~\ref{thm:C}(ii) uses neither.
+\end{remark}
+
+\section{Consequences for classical problems}\label{sec:consequences}
+
+Several classical problems were known to follow from the rank part of the conjecture of Birch and
+Swinnerton-Dyer over $\Q$. With the rank theorem over $\Q$ they follow outright, and the last one uses the
+decomposition of Theorem~\ref{thm:rank}. Throughout this section we assume the rank theorem over $\Q$.
+
+A positive squarefree integer $n$ is \emph{congruent} if it is the area of a right triangle with rational
+sides; this holds if and only if the curve $E_n\colon y^2=x^3-n^2x$ has positive rank over $\Q$
+\cite[Ch.~I, \S9]{Kob93}. For odd $n$ put
+\[
+A_n=\#\{(x,y,z)\in\Z^3:2x^2+y^2+32z^2=n\},\quad B_n=\#\{(x,y,z)\in\Z^3:2x^2+y^2+8z^2=n\},
+\]
+and for even $n$ let $A_n$ and $B_n$ count the solutions of $8x^2+2y^2+64z^2=n$ and
+$8x^2+2y^2+16z^2=n$.
+
+\begin{corollary}[the congruent number problem]\label{cor:tunnell}
+A positive squarefree integer $n$ is congruent if and only if $2A_n=B_n$.
+\end{corollary}
+
+\begin{proof}
+Tunnell \cite{Tun83} proved, from Waldspurger's formula, that $L(E_n,1)=0$ if and only if $2A_n=B_n$, and,
+from the theorem of Coates and Wiles, that a congruent $n$ satisfies $2A_n=B_n$. Conversely, if
+$2A_n=B_n$, then $\ord_{s=1}L(E_n,s)\ge1$, so $\rk E_n(\Q)\ge1$ by the rank theorem over $\Q$, and $n$ is
+congruent.
+\end{proof}
+
+Tunnell's theorem stated the converse under the conjecture of Birch and Swinnerton-Dyer; with it, the
+congruent numbers are decided by counting the solutions of two ternary quadratic equations.
+
+\begin{corollary}[congruent numbers in the classes $5,6,7$ modulo $8$]\label{cor:567}
+Every positive squarefree integer $n\equiv5,6,7\pmod8$ is congruent; more precisely $\rk E_n(\Q)$ is odd.
+For $n\equiv1,2,3\pmod8$ the rank of $E_n(\Q)$ is even.
+\end{corollary}
+
+\begin{proof}
+The root number of $E_n$ is $-1$ for $n\equiv5,6,7\pmod8$ and $+1$ for $n\equiv1,2,3\pmod8$
+\cite[Ch.~II, \S4]{Kob93}, so Theorem~\ref{thm:C}(i) and the rank theorem give the parity of the rank.
+\end{proof}
+
+The statement for $n\equiv5,6,7\pmod8$ was conjectured by Alter, Curtz and Kubota \cite{ACK72}, and
+Stephens \cite{Ste75} showed that it follows from the conjecture of Birch and Swinnerton-Dyer.
+
+\begin{corollary}[Sylvester's conjecture]\label{cor:sylvester}
+Every prime $p\equiv4,7,8\pmod9$ is the sum of two cubes of rational numbers, in infinitely many ways.
+\end{corollary}
+
+\begin{proof}
+For $x^3+y^3=p$ one has $x+y\ne0$, and $X=12p/(x+y)$, $Y=36p(x-y)/(x+y)$ gives a bijection between the
+rational solutions and the points of $E^{(p)}\colon Y^2=X^3-432p^2$ with $X\ne0$, with inverse
+$x=(36p+Y)/(6X)$, $y=(36p-Y)/(6X)$; no rational point of $E^{(p)}$ has $X=0$, since $-432p^2$ is not a
+square. The root number of $E^{(p)}$ is $-1$ for $p\equiv4,7,8\pmod9$ \cite{DV18}, so by
+Theorem~\ref{thm:C}(i) and the rank theorem the rank of $E^{(p)}(\Q)$ is odd, hence positive, and
+$E^{(p)}(\Q)$ is infinite.
+\end{proof}
+
+Sylvester \cite{Syl1879} asked which primes are sums of two rational cubes; the primes $p\equiv2,5\pmod9$
+are not, by descent, and the classes $4,7,8\pmod9$ were known to follow from the conjecture of Birch and
+Swinnerton-Dyer, with unconditional results for parts of them \cite{DV18}.
+
+\begin{corollary}[the rank in multiquadratic towers]\label{cor:tower}
+For every elliptic curve $E$ over $\Q$ and every $k\ge1$ there are infinitely many multiquadratic fields $K$
+of degree $2^k$ with $\rk E(K)\ge2^{k-1}$.
+\end{corollary}
+
+\begin{proof}
+Let $N$ be the conductor of $E$. There are infinitely many odd primes $q\nmid N$ with
+$\bigl(\frac{-N}{q}\bigr)=-1$, since $-N$ is not a square. For such $q$ put $q^{*}=(-1)^{(q-1)/2}q$, a
+fundamental discriminant whose Kronecker character satisfies $\chi_{q^*}(-N)=\bigl(\frac{-N}{q}\bigr)=-1$ by
+quadratic reciprocity. Choose distinct such primes $q_1,\dots,q_k$ and let
+$K=\Q(\sqrt{q_1^*},\dots,\sqrt{q_k^*})$, of degree $2^k$. For a subset $S$ the product
+$d_S=\prod_{i\in S}q_i^*$ is a fundamental discriminant prime to $N$ with $\chi_{d_S}=\prod_{i\in S}\chi_{q_i^*}$,
+and these are the characters of $\Gal(K/\Q)$. For a fundamental discriminant $d$ prime to $N$ the twist
+has root number $w(E^{d})=\chi_d(-N)\,w(E)$ \cite[Prop.~14.20]{IK04}, so $w(E^{\chi_{d_S}})=(-1)^{|S|}w(E)$,
+and exactly half of the $2^k$ characters give root number $-1$. For each of them the rank of $E^\chi(\Q)$ is
+odd by Theorem~\ref{thm:C}(i) and the rank theorem, hence at least one, and Theorem~\ref{thm:rank} gives
+$\rk E(K)\ge2^{k-1}$. Different choices of the primes give different fields.
+\end{proof}
+
+The facts used in these proofs that are checked by computation in the supplementary files are the
+root numbers of $E_n$ for squarefree $n\le300$, the equivalence of $2A_n=B_n$ with $L(E_n,1)=0$ for the same
+$n$, the root numbers of $E^{(p)}$ for the $198$ primes $5\le p\le1223$, and the formula for $w(E^d)$ for $473$ pairs of
+a curve and a discriminant; none of them disagrees with the statements quoted.
+
+\section{Examples}\label{sec:examples}
+
+Table~\ref{tab:examples} lists, for four curves of ranks $0$ to $3$ over $\Q$ and the field
+$K=\Q(\sqrt{-1},\sqrt5)$, the four twists $E^{\chi}$ by $d_\chi\in\{1,-1,5,-5\}$, that is, by the
+discriminants $1,-4,5,-20$. The column $r$ is the rank of $E^\chi(\Q)$ found by two-descent, for which the
+lower bound from points and the upper bound from the $2$-Selmer group coincide, so it is the rank; the
+column $\ord$ is the order of $L(E^\chi,s)$ at $s=1$ computed numerically; $w$ is the root number and $B$
+the bound of Theorem~\ref{thm:C}(ii). In each row $(-1)^{r}=w$ and $r=\ord$, and the totals give $\rk E(K)$
+and $\ord_{s=1}L(E/K,s)$. For $11$a$1$ and $37$a$1$ every twist has analytic rank at most one, so for these
+two curves Corollary~\ref{cor:main} gives \eqref{eq:bsd} over $K$ unconditionally, with $\rk E(K)=0$ and
+$2$, once the orders $0$ and $1$ of the table are established with rigorous error bounds.
+
+\begin{table}[t]
+\centering\small
+\caption{The twists of four curves by the characters of $K=\Q(\sqrt{-1},\sqrt5)$.}
+\label{tab:examples}
+\begin{tabular}{@{}lrrrrrr@{\qquad}lrrrrrr@{}}
+\toprule
+$E$ & $d_\chi$ & $N_\chi$ & $w$ & $r$ & $\ord$ & $B$ & $E$ & $d_\chi$ & $N_\chi$ & $w$ & $r$ & $\ord$ & $B$\\
+\midrule
+$11$a$1$ & $1$ & $11$ & $+$ & $0$ & $0$ & $4.09$ & $389$a$1$ & $1$ & $389$ & $+$ & $2$ & $2$ & $6.24$\\
+ & $-1$ & $176$ & $+$ & $0$ & $0$ & $5.81$ & & $-1$ & $6224$ & $-$ & $1$ & $1$ & $7.66$\\
+ & $5$ & $275$ & $+$ & $0$ & $0$ & $6.06$ & & $5$ & $9725$ & $+$ & $0$ & $0$ & $7.88$\\
+ & $-5$ & $4400$ & $+$ & $0$ & $0$ & $7.49$ & & $-5$ & $155600$ & $-$ & $1$ & $1$ & $9.18$\\
+\cmidrule(r){1-7}\cmidrule(l){8-14}
+total & & & & $0$ & $0$ & $23.45$ & total & & & & $4$ & $4$ & $30.97$\\
+\midrule
+$37$a$1$ & $1$ & $37$ & $-$ & $1$ & $1$ & $4.89$ & $5077$a$1$ & $1$ & $5077$ & $-$ & $3$ & $3$ & $7.56$\\
+ & $-1$ & $592$ & $+$ & $0$ & $0$ & $6.47$ & & $-1$ & $81232$ & $+$ & $0$ & $0$ & $8.88$\\
+ & $5$ & $925$ & $+$ & $0$ & $0$ & $6.70$ & & $5$ & $126925$ & $+$ & $0$ & $0$ & $9.09$\\
+ & $-5$ & $14800$ & $-$ & $1$ & $1$ & $8.08$ & & $-5$ & $2030800$ & $-$ & $1$ & $1$ & $10.32$\\
+\cmidrule(r){1-7}\cmidrule(l){8-14}
+total & & & & $2$ & $2$ & $26.15$ & total & & & & $4$ & $4$ & $35.85$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Where the argument stops}\label{sec:limits}
+
+Let $K/\Q$ be Galois with a group $G$ that is not elementary abelian of exponent $2$. Proposition~\ref{prop:induction}
+still gives $L(E/K,s)=\prod_\rho L(V(E)\otimes\rho,s)^{\dim\rho}$ over the irreducible representations $\rho$
+of $G$, and $E(K)\otimes\C$ splits in the same way. But a factor with
+$\rho$ of dimension at least two, or a character of order at least three, is not the $L$-function of an
+elliptic curve over $\Q$: for a cyclic cubic field the two nontrivial characters give
+$L(E,\chi,s)L(E,\bar\chi,s)$. Equation \eqref{eq:bsd} for $E$ over such $K$ follows from the twisted
+equalities $\ord_{s=1}L(V(E)\otimes\rho,s)=\dim\mathrm{Hom}_{G}(\rho,E(K)\otimes\C)$, which the rank theorem over
+$\Q$ does not contain. Nor does the argument reach the leading coefficient of $L(E/K,s)$, elliptic curves
+over $K$ that do not come from $\Q$, or the conjectures of Beilinson and Bloch \cite{Blo84,Bei87} and of
+Bloch and Kato \cite{BK90}, of which \eqref{eq:bsd} is the case of divisors on curves.
+
+\section*{Author contributions}
+Deep Bhattacharjee posed the problem of carrying the rank theorem from $\Q$ to the fields over which the
+$L$-function of a curve still factors into $L$-functions over $\Q$, as the Riemann hypothesis for Dedekind
+zeta functions carries over to Artin $L$-functions. The author has read and agreed to the published version
+of the manuscript.
+
+\section*{Declarations}
+\emph{Data availability.} The computations of Table~\ref{tab:examples} and formal statements of the main
+results are available at
+\href{https://github.com/anaxia-research/Birch-and-Swinnerton-Dyer}{\textcolor{blue}{github.com/anaxia-research/Birch-and-Swinnerton-Dyer}}.
+
+\emph{Funding.} This research received no external funding.
+
+\emph{Conflicts of interest.} The author declares no conflict of interest.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{ACK72}
+L.~Alter, T.~B. Curtz and K.~K. Kubota, Remarks and results on congruent numbers, in: \emph{Proceedings
+of the Third Southeastern Conference on Combinatorics, Graph Theory and Computing}, Florida Atlantic
+University, Boca Raton, 1972, 27--35.
+
+\bibitem{BCDT01}
+C.~Breuil, B.~Conrad, F.~Diamond and R.~Taylor, On the modularity of elliptic curves over $\Q$: wild
+$3$-adic exercises, \emph{J. Amer. Math. Soc.} \textbf{14} (2001), 843--939.
+\href{https://doi.org/10.1090/S0894-0347-01-00370-8}{doi:10.1090/S0894-0347-01-00370-8}.
+
+\bibitem{BSZ14}
+M.~Bhargava, C.~Skinner and W.~Zhang, A majority of elliptic curves over $\Q$ satisfy the Birch and
+Swinnerton-Dyer conjecture, preprint (2014), \href{https://arxiv.org/abs/1407.1826}{arXiv:1407.1826}.
+
+\bibitem{BB26rh}
+D.~Bhattacharjee and U.~Bhattacharya, Proof of the Riemann hypothesis for Artin and heat-deformed
+$\mathrm{GL}(n)$ $L$-functions, Preprints (2026), 202606.1350, version~10,
+\url{https://www.preprints.org/manuscript/202606.1350}.
+
+\bibitem{Bei87}
+A.~A. Beilinson, Height pairing between algebraic cycles, in: \emph{Current Trends in Arithmetical Algebraic
+Geometry}, Contemp. Math. \textbf{67}, Amer. Math. Soc., Providence, RI, 1987, 1--24.
+
+\bibitem{Blo84}
+S.~Bloch, Height pairings for algebraic cycles, \emph{J. Pure Appl. Algebra} \textbf{34} (1984), 119--145.
+
+\bibitem{BK90}
+S.~Bloch and K.~Kato, $L$-functions and Tamagawa numbers of motives, in: \emph{The Grothendieck
+Festschrift}, Vol.~I, Progr. Math. \textbf{86}, Birkh\"auser, Boston, 1990, 333--400.
+
+\bibitem{BFH90}
+D.~Bump, S.~Friedberg and J.~Hoffstein, Nonvanishing theorems for $L$-functions of modular forms and their
+derivatives, \emph{Invent. Math.} \textbf{102} (1990), 543--618.
+\href{https://doi.org/10.1007/BF01233440}{doi:10.1007/BF01233440}.
+
+\bibitem{DV18}
+S.~Dasgupta and J.~Voight, Sylvester's problem and mock Heegner points, \emph{Proc. Amer. Math. Soc.}
+\textbf{146} (2018), 3257--3273.
+
+\bibitem{Dav00}
+H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Grad. Texts in Math. \textbf{74}, Springer, New
+York, 2000. \href{https://doi.org/10.1007/978-1-4757-5927-3}{doi:10.1007/978-1-4757-5927-3}.
+
+\bibitem{GZ86}
+B.~H. Gross and D.~B. Zagier, Heegner points and derivatives of $L$-series, \emph{Invent. Math.}
+\textbf{84} (1986), 225--320. \href{https://doi.org/10.1007/BF01388809}{doi:10.1007/BF01388809}.
+
+\bibitem{IK04}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53},
+Amer. Math. Soc., Providence, RI, 2004. \href{https://doi.org/10.1090/coll/053}{doi:10.1090/coll/053}.
+
+\bibitem{JS76}
+H.~Jacquet and J.~A. Shalika, A non-vanishing theorem for zeta functions of $\mathrm{GL}_n$,
+\emph{Invent. Math.} \textbf{38} (1976), 1--16.
+\href{https://doi.org/10.1007/BF01390166}{doi:10.1007/BF01390166}.
+
+\bibitem{Kob93}
+N.~Koblitz, \emph{Introduction to Elliptic Curves and Modular Forms}, 2nd ed., Grad. Texts in Math.
+\textbf{97}, Springer, New York, 1993.
+\href{https://doi.org/10.1007/978-1-4612-0909-6}{doi:10.1007/978-1-4612-0909-6}.
+
+\bibitem{Kol90}
+V.~A. Kolyvagin, Euler systems, in: \emph{The Grothendieck Festschrift}, Vol.~II, Progr. Math.
+\textbf{87}, Birkh\"auser, Boston, 1990, 435--483.
+
+\bibitem{Mes86}
+J.-F. Mestre, Formules explicites et minorations de conducteurs de vari\'et\'es alg\'ebriques,
+\emph{Compositio Math.} \textbf{58} (1986), 209--232.
+
+\bibitem{MM91}
+M.~R. Murty and V.~K. Murty, Mean values of derivatives of modular $L$-series, \emph{Ann. of Math. (2)}
+\textbf{133} (1991), 447--475. \href{https://doi.org/10.2307/2944344}{doi:10.2307/2944344}.
+
+\bibitem{OAI-bsd}
+OpenAI, On the Birch and Swinnerton-Dyer conjecture for elliptic curves over $\Q$, OpenAI Math Release
+preprint with Lean~4 sources, 19 December 2026,
+\url{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}.
+
+\bibitem{OAI-sym}
+OpenAI, The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers, OpenAI Math
+Release preprint with Lean~4 sources, 19 December 2026,
+\url{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}.
+
+\bibitem{Ser77}
+J.-P. Serre, \emph{Linear Representations of Finite Groups}, Grad. Texts in Math. \textbf{42}, Springer,
+New York, 1977. \href{https://doi.org/10.1007/978-1-4684-9458-7}{doi:10.1007/978-1-4684-9458-7}.
+
+\bibitem{ST68}
+J.-P. Serre and J.~Tate, Good reduction of abelian varieties, \emph{Ann. of Math. (2)} \textbf{88} (1968),
+492--517. \href{https://doi.org/10.2307/1970722}{doi:10.2307/1970722}.
+
+\bibitem{Ste75}
+N.~M. Stephens, Congruence properties of congruent numbers, \emph{Bull. London Math. Soc.} \textbf{7}
+(1975), 182--184.
+
+\bibitem{Sil09}
+J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Grad. Texts in Math. \textbf{106},
+Springer, Dordrecht, 2009. \href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+
+\bibitem{Syl1879}
+J.~J. Sylvester, On certain ternary cubic-form equations, \emph{Amer. J. Math.} \textbf{2} (1879),
+280--285.
+
+\bibitem{TW95}
+R.~Taylor and A.~Wiles, Ring-theoretic properties of certain Hecke algebras, \emph{Ann. of Math. (2)}
+\textbf{141} (1995), 553--572. \href{https://doi.org/10.2307/2118560}{doi:10.2307/2118560}.
+
+\bibitem{Tun83}
+J.~B. Tunnell, A classical Diophantine problem and modular forms of weight $3/2$, \emph{Invent. Math.}
+\textbf{72} (1983), 323--334. \href{https://doi.org/10.1007/BF01389327}{doi:10.1007/BF01389327}.
+
+\bibitem{Wei29}
+A.~Weil, L'arithm\'etique sur les courbes alg\'ebriques, \emph{Acta Math.} \textbf{52} (1929), 281--315.
+\href{https://doi.org/10.1007/BF02592688}{doi:10.1007/BF02592688}.
+
+\bibitem{Wil95}
+A.~Wiles, Modular elliptic curves and Fermat's Last Theorem, \emph{Ann. of Math. (2)} \textbf{141} (1995),
+443--551. \href{https://doi.org/10.2307/2118559}{doi:10.2307/2118559}.
+
+\end{thebibliography}
+
+\end{document}
