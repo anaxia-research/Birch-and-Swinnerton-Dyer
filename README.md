@@ -1,6 +1,6 @@
 # Proof of the Birch and Swinnerton-Dyer Rank Conjecture over Multiquadratic Fields
 
-Deep Bhattacharjee and Ushashi Bhattacharya
+Deep Bhattacharjee
 
 This repository holds the paper, its computations and its formal statements in Lean 4.
 
@@ -12,8 +12,8 @@ the sum over the characters χ of Gal(K/ℚ), where E^χ is the quadratic twist 
 Every term on the right is the defect of the rank conjecture for a curve over ℚ. With the rank
 theorem over ℚ (OpenAI, 19 December 2026, not yet refereed), the rank conjecture therefore holds
 over every multiquadratic field. This is the step from ℚ to multiquadratic fields, as the
-passage from Dedekind zeta functions to Artin L-functions in our paper on the Riemann hypothesis
-(Preprints 202606.1350, repository anaxia-research/liouville-energy-rh).
+passage from Dedekind zeta functions to Artin L-functions in the paper of D. Bhattacharjee and
+U. Bhattacharya on the Riemann hypothesis (Preprints 202606.1350, repository anaxia-research/liouville-energy-rh).
 
 ## Results
 

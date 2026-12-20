@@ -12,8 +12,8 @@ The definitions `HasMeromorphicContinuation` and `WeakBSD` below are copied, in 
   either express or implied. See the License for the specific language governing permissions
   and limitations under the License.
 
-The theorem `weakBSD_of_twists` is new (D. Bhattacharjee and U. Bhattacharya, "Proof of the
-Birch and Swinnerton-Dyer Rank Conjecture over Multiquadratic Fields").
+The theorem `weakBSD_of_twists` is new (D. Bhattacharjee, "Proof of the Birch and
+Swinnerton-Dyer Rank Conjecture over Multiquadratic Fields").
 -/
 module
 
