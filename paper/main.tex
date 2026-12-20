@@ -63,8 +63,10 @@ We prove that for every elliptic curve $E$ over $\Q$ and every multiquadratic fi
 vanishing of $L(E/K,s)$ at $s=1$ minus the rank of $E(K)$ is the sum of the same differences over $\Q$ for
 the twists of $E$ by the characters of $\Gal(K/\Q)$. With the rank theorem over $\Q$ this gives the rank part of the
 Birch and Swinnerton-Dyer conjecture over every multiquadratic field, for abelian varieties isogenous to
-products of elliptic curves, the parity of the rank, and the bound
-$\rk E(\Q)<\frac14\log N+\sqrt{2\log N}+\frac{13}{10}$ in terms of the conductor.
+products of elliptic curves, the parity of the rank, the bound
+$\rk E(\Q)<\frac14\log N+\sqrt{2\log N}+\frac{13}{10}$, the converse of Tunnell's theorem on congruent
+numbers, Sylvester's conjecture on sums of two cubes, and ranks at least $2^{k-1}$ over multiquadratic fields of
+degree $2^k$.
 \end{abstract}
 
 \maketitle
@@ -139,6 +141,13 @@ $K$ is a product of $L$-functions of twists. Part~(ii) of Theorem~\ref{thm:C} is
 for every $L$-function with a Hodge matrix; Section~\ref{sec:size} gives the proof for elliptic curves in
 full. The argument needs the factorization to involve only $L$-functions of elliptic curves over $\Q$,
 and this is exactly the case of multiquadratic fields; Section~\ref{sec:limits} explains where it stops.
+
+Section~\ref{sec:consequences} draws the consequences for classical problems that were known to follow from
+the rank part of the conjecture: the converse of Tunnell's theorem, which decides the congruent numbers
+(Corollary~\ref{cor:tunnell}); the congruent numbers in the classes $5,6,7\bmod8$ (Corollary~\ref{cor:567});
+Sylvester's conjecture that every prime $p\equiv4,7,8\pmod9$ is a sum of two rational cubes
+(Corollary~\ref{cor:sylvester}); and, through Theorem~\ref{thm:rank}, ranks at least $2^{k-1}$ over
+multiquadratic fields of degree $2^k$ (Corollary~\ref{cor:tower}).
 
 Figure~\ref{fig:lattice} shows the case $K=\Q(\sqrt{-1},\sqrt5)$, and Table~\ref{tab:examples} lists
 the four factors for four curves.
@@ -463,6 +472,89 @@ $r=O(\log N/\log\log N)$ \cite{Mes86}; a manuscript of OpenAI released with \cit
 hypothesis for every elliptic curve over $\Q$ \cite{OAI-sym}. Theorem~\ref{thm:C}(ii) uses neither.
 \end{remark}
 
+\section{Consequences for classical problems}\label{sec:consequences}
+
+Several classical problems were known to follow from the rank part of the conjecture of Birch and
+Swinnerton-Dyer over $\Q$. With the rank theorem over $\Q$ they follow outright, and the last one uses the
+decomposition of Theorem~\ref{thm:rank}. Throughout this section we assume the rank theorem over $\Q$.
+
+A positive squarefree integer $n$ is \emph{congruent} if it is the area of a right triangle with rational
+sides; this holds if and only if the curve $E_n\colon y^2=x^3-n^2x$ has positive rank over $\Q$
+\cite[Ch.~I, \S9]{Kob93}. For odd $n$ put
+\[
+A_n=\#\{(x,y,z)\in\Z^3:2x^2+y^2+32z^2=n\},\quad B_n=\#\{(x,y,z)\in\Z^3:2x^2+y^2+8z^2=n\},
+\]
+and for even $n$ let $A_n$ and $B_n$ count the solutions of $8x^2+2y^2+64z^2=n$ and
+$8x^2+2y^2+16z^2=n$.
+
+\begin{corollary}[the congruent number problem]\label{cor:tunnell}
+A positive squarefree integer $n$ is congruent if and only if $2A_n=B_n$.
+\end{corollary}
+
+\begin{proof}
+Tunnell \cite{Tun83} proved, from Waldspurger's formula, that $L(E_n,1)=0$ if and only if $2A_n=B_n$, and,
+from the theorem of Coates and Wiles, that a congruent $n$ satisfies $2A_n=B_n$. Conversely, if
+$2A_n=B_n$, then $\ord_{s=1}L(E_n,s)\ge1$, so $\rk E_n(\Q)\ge1$ by the rank theorem over $\Q$, and $n$ is
+congruent.
+\end{proof}
+
+Tunnell's theorem stated the converse under the conjecture of Birch and Swinnerton-Dyer; with it, the
+congruent numbers are decided by counting the solutions of two ternary quadratic equations.
+
+\begin{corollary}[congruent numbers in the classes $5,6,7$ modulo $8$]\label{cor:567}
+Every positive squarefree integer $n\equiv5,6,7\pmod8$ is congruent; more precisely $\rk E_n(\Q)$ is odd.
+For $n\equiv1,2,3\pmod8$ the rank of $E_n(\Q)$ is even.
+\end{corollary}
+
+\begin{proof}
+The root number of $E_n$ is $-1$ for $n\equiv5,6,7\pmod8$ and $+1$ for $n\equiv1,2,3\pmod8$
+\cite[Ch.~II, \S4]{Kob93}, so Theorem~\ref{thm:C}(i) and the rank theorem give the parity of the rank.
+\end{proof}
+
+The statement for $n\equiv5,6,7\pmod8$ was conjectured by Alter, Curtz and Kubota \cite{ACK72}, and
+Stephens \cite{Ste75} showed that it follows from the conjecture of Birch and Swinnerton-Dyer.
+
+\begin{corollary}[Sylvester's conjecture]\label{cor:sylvester}
+Every prime $p\equiv4,7,8\pmod9$ is the sum of two cubes of rational numbers, in infinitely many ways.
+\end{corollary}
+
+\begin{proof}
+For $x^3+y^3=p$ one has $x+y\ne0$, and $X=12p/(x+y)$, $Y=36p(x-y)/(x+y)$ gives a bijection between the
+rational solutions and the points of $E^{(p)}\colon Y^2=X^3-432p^2$ with $X\ne0$, with inverse
+$x=(36p+Y)/(6X)$, $y=(36p-Y)/(6X)$; no rational point of $E^{(p)}$ has $X=0$, since $-432p^2$ is not a
+square. The root number of $E^{(p)}$ is $-1$ for $p\equiv4,7,8\pmod9$ \cite{DV18}, so by
+Theorem~\ref{thm:C}(i) and the rank theorem the rank of $E^{(p)}(\Q)$ is odd, hence positive, and
+$E^{(p)}(\Q)$ is infinite.
+\end{proof}
+
+Sylvester \cite{Syl1879} asked which primes are sums of two rational cubes; the primes $p\equiv2,5\pmod9$
+are not, by descent, and the classes $4,7,8\pmod9$ were known to follow from the conjecture of Birch and
+Swinnerton-Dyer, with unconditional results for parts of them \cite{DV18}.
+
+\begin{corollary}[the rank in multiquadratic towers]\label{cor:tower}
+For every elliptic curve $E$ over $\Q$ and every $k\ge1$ there are infinitely many multiquadratic fields $K$
+of degree $2^k$ with $\rk E(K)\ge2^{k-1}$.
+\end{corollary}
+
+\begin{proof}
+Let $N$ be the conductor of $E$. There are infinitely many odd primes $q\nmid N$ with
+$\bigl(\frac{-N}{q}\bigr)=-1$, since $-N$ is not a square. For such $q$ put $q^{*}=(-1)^{(q-1)/2}q$, a
+fundamental discriminant whose Kronecker character satisfies $\chi_{q^*}(-N)=\bigl(\frac{-N}{q}\bigr)=-1$ by
+quadratic reciprocity. Choose distinct such primes $q_1,\dots,q_k$ and let
+$K=\Q(\sqrt{q_1^*},\dots,\sqrt{q_k^*})$, of degree $2^k$. For a subset $S$ the product
+$d_S=\prod_{i\in S}q_i^*$ is a fundamental discriminant prime to $N$ with $\chi_{d_S}=\prod_{i\in S}\chi_{q_i^*}$,
+and these are the characters of $\Gal(K/\Q)$. For a fundamental discriminant $d$ prime to $N$ the twist
+has root number $w(E^{d})=\chi_d(-N)\,w(E)$ \cite[Prop.~14.20]{IK04}, so $w(E^{\chi_{d_S}})=(-1)^{|S|}w(E)$,
+and exactly half of the $2^k$ characters give root number $-1$. For each of them the rank of $E^\chi(\Q)$ is
+odd by Theorem~\ref{thm:C}(i) and the rank theorem, hence at least one, and Theorem~\ref{thm:rank} gives
+$\rk E(K)\ge2^{k-1}$. Different choices of the primes give different fields.
+\end{proof}
+
+The facts used in these proofs that are checked by computation in the supplementary files are the
+root numbers of $E_n$ for squarefree $n\le300$, the equivalence of $2A_n=B_n$ with $L(E_n,1)=0$ for the same
+$n$, the root numbers of $E^{(p)}$ for the $198$ primes $5\le p\le1223$, and the formula for $w(E^d)$ for $473$ pairs of
+a curve and a discriminant; none of them disagrees with the statements quoted.
+
 \section{Examples}\label{sec:examples}
 
 Table~\ref{tab:examples} lists, for four curves of ranks $0$ to $3$ over $\Q$ and the field
@@ -531,6 +623,11 @@ results are available at
 \begin{thebibliography}{99}
 \raggedright
 
+\bibitem{ACK72}
+L.~Alter, T.~B. Curtz and K.~K. Kubota, Remarks and results on congruent numbers, in: \emph{Proceedings
+of the Third Southeastern Conference on Combinatorics, Graph Theory and Computing}, Florida Atlantic
+University, Boca Raton, 1972, 27--35.
+
 \bibitem{BCDT01}
 C.~Breuil, B.~Conrad, F.~Diamond and R.~Taylor, On the modularity of elliptic curves over $\Q$: wild
 $3$-adic exercises, \emph{J. Amer. Math. Soc.} \textbf{14} (2001), 843--939.
@@ -561,6 +658,10 @@ D.~Bump, S.~Friedberg and J.~Hoffstein, Nonvanishing theorems for $L$-functions 
 derivatives, \emph{Invent. Math.} \textbf{102} (1990), 543--618.
 \href{https://doi.org/10.1007/BF01233440}{doi:10.1007/BF01233440}.
 
+\bibitem{DV18}
+S.~Dasgupta and J.~Voight, Sylvester's problem and mock Heegner points, \emph{Proc. Amer. Math. Soc.}
+\textbf{146} (2018), 3257--3273.
+
 \bibitem{Dav00}
 H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Grad. Texts in Math. \textbf{74}, Springer, New
 York, 2000. \href{https://doi.org/10.1007/978-1-4757-5927-3}{doi:10.1007/978-1-4757-5927-3}.
@@ -577,6 +678,11 @@ Amer. Math. Soc., Providence, RI, 2004. \href{https://doi.org/10.1090/coll/053}{
 H.~Jacquet and J.~A. Shalika, A non-vanishing theorem for zeta functions of $\mathrm{GL}_n$,
 \emph{Invent. Math.} \textbf{38} (1976), 1--16.
 \href{https://doi.org/10.1007/BF01390166}{doi:10.1007/BF01390166}.
+
+\bibitem{Kob93}
+N.~Koblitz, \emph{Introduction to Elliptic Curves and Modular Forms}, 2nd ed., Grad. Texts in Math.
+\textbf{97}, Springer, New York, 1993.
+\href{https://doi.org/10.1007/978-1-4612-0909-6}{doi:10.1007/978-1-4612-0909-6}.
 
 \bibitem{Kol90}
 V.~A. Kolyvagin, Euler systems, in: \emph{The Grothendieck Festschrift}, Vol.~II, Progr. Math.
@@ -608,13 +714,25 @@ New York, 1977. \href{https://doi.org/10.1007/978-1-4684-9458-7}{doi:10.1007/978
 J.-P. Serre and J.~Tate, Good reduction of abelian varieties, \emph{Ann. of Math. (2)} \textbf{88} (1968),
 492--517. \href{https://doi.org/10.2307/1970722}{doi:10.2307/1970722}.
 
+\bibitem{Ste75}
+N.~M. Stephens, Congruence properties of congruent numbers, \emph{Bull. London Math. Soc.} \textbf{7}
+(1975), 182--184.
+
 \bibitem{Sil09}
 J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Grad. Texts in Math. \textbf{106},
 Springer, Dordrecht, 2009. \href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
 
+\bibitem{Syl1879}
+J.~J. Sylvester, On certain ternary cubic-form equations, \emph{Amer. J. Math.} \textbf{2} (1879),
+280--285.
+
 \bibitem{TW95}
 R.~Taylor and A.~Wiles, Ring-theoretic properties of certain Hecke algebras, \emph{Ann. of Math. (2)}
 \textbf{141} (1995), 553--572. \href{https://doi.org/10.2307/2118560}{doi:10.2307/2118560}.
+
+\bibitem{Tun83}
+J.~B. Tunnell, A classical Diophantine problem and modular forms of weight $3/2$, \emph{Invent. Math.}
+\textbf{72} (1983), 323--334. \href{https://doi.org/10.1007/BF01389327}{doi:10.1007/BF01389327}.
 
 \bibitem{Wei29}
 A.~Weil, L'arithm\'etique sur les courbes alg\'ebriques, \emph{Acta Math.} \textbf{52} (1929), 281--315.

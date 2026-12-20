@@ -62,4 +62,6 @@ theorem weakBSD_of_twists {K : Type*} [Field K] [NumberField K] [DecidableEq K]
   · rw [meromorphicOrderAt_prod (fun i _ ↦ (hcont i).1 1), hrank]
     simp only [hord, Nat.cast_sum]
 
+#print axioms weakBSD_of_twists
+
 end BSDMultiquadratic

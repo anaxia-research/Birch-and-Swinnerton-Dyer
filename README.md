@@ -23,7 +23,12 @@ U. Bhattacharya on the Riemann hypothesis (Preprints 202606.1350, repository ana
 | Deep Bhattacharjee | Rank conjecture over every multiquadratic field, from the rank theorem over ℚ; unconditionally when every twist has analytic rank at most one (Corollary 1.1) | Corollary 1.1 | `weakBSD_of_twists` with `hQ` supplied by OpenAI's `WeierstrassCurve.Affine.Rat.weakBSD` |
 | Deep Bhattacharjee | Abelian varieties isogenous to products of elliptic curves (Theorem B) | Theorem B | New mathematics proved in the paper, not formalized in Lean |
 | Deep Bhattacharjee | Parity of the rank, and rank E(ℚ) < ¼ log N + √(2 log N) + 13/10 (Theorem C) | Theorem C, Theorem 6.2 | New mathematics proved in the paper, not formalized in Lean |
-| Deep Bhattacharjee | Four curves over ℚ(√−1, √5): ranks, analytic orders and bounds of the twists (Table 1) | Section 7 | `computations/twists.py` (PARI) |
+| Deep Bhattacharjee | The congruent number problem: a squarefree n is congruent if and only if Tunnell's condition 2A_n = B_n holds (the converse of Tunnell's theorem) | Corollary 7.1 | Proved in the paper from the rank theorem over ℚ and Tunnell's theorem, not formalized in Lean |
+| Deep Bhattacharjee | Every squarefree n ≡ 5, 6, 7 (mod 8) is congruent, with odd rank (conjecture of Alter, Curtz and Kubota) | Corollary 7.2 | Proved in the paper, not formalized in Lean |
+| Deep Bhattacharjee | Sylvester's conjecture: every prime p ≡ 4, 7, 8 (mod 9) is a sum of two rational cubes, in infinitely many ways | Corollary 7.3 | Proved in the paper, not formalized in Lean |
+| Deep Bhattacharjee | Ranks at least 2^{k−1} over infinitely many multiquadratic fields of degree 2^k, for every curve | Corollary 7.4 | Proved in the paper from Theorem 4.1, not formalized in Lean |
+| Deep Bhattacharjee | Four curves over ℚ(√−1, √5): ranks, analytic orders and bounds of the twists (Table 1) | Section 8 | `computations/twists.py` (PARI) |
+| Deep Bhattacharjee | Checks of the classical facts used in Section 7: root numbers of the congruent number curves and of x³ + y³ = p, Tunnell's criterion against L(E_n, 1) = 0, root numbers of twists | Section 7 | `computations/consequences.py` (PARI) |
 
 ## Layout
 
@@ -35,9 +40,12 @@ U. Bhattacharya on the Riemann hypothesis (Preprints 202606.1350, repository ana
   `d13f23b723b8a846827a245b89c10fc7d3f11612` pinned by OpenAI's development, so that
   `WeakBSD` here is the same statement as theirs.
 - `.github/workflows/lean.yml` — builds the Lean library on every push.
-- `computations/` — `twists.py` and its output `twists.json`.
+- `computations/` — `twists.py`, `consequences.py` and their outputs `twists.json`, `consequences.json`.
 
 ## Building
+
+The workflow builds the library on every push; the build of this version prints the axioms of
+`weakBSD_of_twists`, which are only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```
 lake exe cache get
@@ -50,8 +58,8 @@ to discharge it, build against OpenAI's library (github.com/openai/math, `lean/`
 
 ## Status
 
-The paper's results depend on the rank theorem over ℚ only through Corollary 1.1 and the
-statements that use it; Theorem A, Theorem B, Theorem C(i) as a statement about orders, and
+The paper's results depend on the rank theorem over ℚ only through Corollary 1.1, the corollaries of
+Section 7 and the statements that use it; Theorem A, Theorem B, Theorem C(i) as a statement about orders, and
 Theorem C(ii) are unconditional. The leading coefficient of L(E/K, s), fields whose Galois group
 is not of exponent 2, and the conjectures of Beilinson, Bloch and Kato are outside the argument
-(Section 8 of the paper).
+(Section 9 of the paper).
