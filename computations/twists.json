@@ -1,0 +1,178 @@
+[
+ {
+  "curve": "11a1",
+  "D": 1,
+  "N": 11,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 4.089,
+  "sec": 0.0
+ },
+ {
+  "curve": "11a1",
+  "D": -4,
+  "N": 176,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 5.808,
+  "sec": 0.0
+ },
+ {
+  "curve": "11a1",
+  "D": 5,
+  "N": 275,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 6.056,
+  "sec": 0.0
+ },
+ {
+  "curve": "11a1",
+  "D": -20,
+  "N": 4400,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 7.494,
+  "sec": 0.0
+ },
+ {
+  "curve": "37a1",
+  "D": 1,
+  "N": 37,
+  "order": 1,
+  "rank_lo": 1,
+  "rank_hi": 1,
+  "root": -1,
+  "bound": 4.89,
+  "sec": 0.0
+ },
+ {
+  "curve": "37a1",
+  "D": -4,
+  "N": 592,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 6.469,
+  "sec": 0.0
+ },
+ {
+  "curve": "37a1",
+  "D": 5,
+  "N": 925,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 6.703,
+  "sec": 0.0
+ },
+ {
+  "curve": "37a1",
+  "D": -20,
+  "N": 14800,
+  "order": 1,
+  "rank_lo": 1,
+  "rank_hi": 1,
+  "root": -1,
+  "bound": 8.083,
+  "sec": 0.0
+ },
+ {
+  "curve": "389a1",
+  "D": 1,
+  "N": 389,
+  "order": 2,
+  "rank_lo": 2,
+  "rank_hi": 2,
+  "root": 1,
+  "bound": 6.244,
+  "sec": 0.0
+ },
+ {
+  "curve": "389a1",
+  "D": -4,
+  "N": 6224,
+  "order": 1,
+  "rank_lo": 1,
+  "rank_hi": 1,
+  "root": -1,
+  "bound": 7.664,
+  "sec": 0.0
+ },
+ {
+  "curve": "389a1",
+  "D": 5,
+  "N": 9725,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 7.881,
+  "sec": 0.0
+ },
+ {
+  "curve": "389a1",
+  "D": -20,
+  "N": 155600,
+  "order": 1,
+  "rank_lo": 1,
+  "rank_hi": 1,
+  "root": -1,
+  "bound": 9.179,
+  "sec": 0.0
+ },
+ {
+  "curve": "5077a1",
+  "D": 1,
+  "N": 5077,
+  "order": 3,
+  "rank_lo": 3,
+  "rank_hi": 3,
+  "root": -1,
+  "bound": 7.564,
+  "sec": 0.0
+ },
+ {
+  "curve": "5077a1",
+  "D": -4,
+  "N": 81232,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 8.881,
+  "sec": 0.0
+ },
+ {
+  "curve": "5077a1",
+  "D": 5,
+  "N": 126925,
+  "order": 0,
+  "rank_lo": 0,
+  "rank_hi": 0,
+  "root": 1,
+  "bound": 9.086,
+  "sec": 0.0
+ },
+ {
+  "curve": "5077a1",
+  "D": -20,
+  "N": 2030800,
+  "order": 1,
+  "rank_lo": 1,
+  "rank_hi": 1,
+  "root": -1,
+  "bound": 10.321,
+  "sec": 0.0
+ }
+]
